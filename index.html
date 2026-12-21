@@ -483,6 +483,122 @@
   .contact-list a:hover{padding-left:8px;color:var(--gold);}
   .contact-list a:hover .val::after{transform:scaleX(1);}
 
+  /* certificates */
+
+  .cert-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(262px,1fr));
+    gap:20px;
+    margin:0;
+    padding:0;
+    list-style:none;
+  }
+  .cert-grid li{display:flex;}
+
+  .cert{
+    position:relative;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap:11px;
+    padding:12px 12px 15px;
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:4px;
+    color:inherit;
+    text-decoration:none;
+    transition:border-color .45s ease, transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .cert::before{
+    content:"";
+    position:absolute;
+    left:-1px;right:-1px;top:-1px;height:1px;
+    background:linear-gradient(90deg,var(--gold),transparent 74%);
+    transform:scaleX(0);
+    transform-origin:0 50%;
+    transition:transform .65s cubic-bezier(.2,.7,.2,1);
+  }
+  .cert:hover,.cert:focus-visible{
+    border-color:var(--line-strong);
+    transform:translateY(-2px);
+  }
+  .cert:hover::before,.cert:focus-visible::before{transform:scaleX(1);}
+
+  .cert-frame{
+    position:relative;
+    display:block;
+    overflow:hidden;
+    border:1px solid var(--line);
+    background:#fff;
+    aspect-ratio:var(--cert-ratio,1.42);
+  }
+  .cert-frame img{
+    display:block;
+    width:100%;height:100%;
+    object-fit:cover;
+    transition:transform 1.1s cubic-bezier(.2,.7,.2,1);
+  }
+  .cert:hover .cert-frame img,
+  .cert:focus-visible .cert-frame img{transform:scale(1.03);}
+
+  .cert-issuer{
+    margin:2px 0 0;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    line-height:1.55;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  .cert-name{
+    margin:0;
+    font-family:'Instrument Serif', Georgia, serif;
+    font-weight:400;
+    font-size:1.26rem;
+    line-height:1.2;
+  }
+  .cert-covers{
+    margin:0;
+    color:var(--muted);
+    font-size:.94rem;
+    line-height:1.5;
+  }
+  .cert-meta{
+    margin:0;
+    display:flex;
+    flex-wrap:wrap;
+    gap:3px 16px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .cert-meta .code{
+    color:var(--gold);
+    text-transform:none;
+    letter-spacing:.07em;
+  }
+  .cert-open{
+    margin-top:auto;
+    padding-top:11px;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    letter-spacing:.05em;
+    color:var(--ink);
+    transition:color .3s ease;
+  }
+  .cert-open svg{
+    width:11px;height:11px;
+    transition:transform .4s cubic-bezier(.2,.7,.2,1);
+  }
+  .cert:hover .cert-open,.cert:focus-visible .cert-open{color:var(--gold);}
+  .cert:hover .cert-open svg,
+  .cert:focus-visible .cert-open svg{transform:translate(2px,-2px);}
+
   /* footer */
 
   footer{
@@ -552,6 +668,8 @@
     .contact-list a .val{margin-left:0;}
     .hero h1{max-width:none;}
     .panel{font-size:12px;padding:16px;}
+    .cert-grid{gap:16px;}
+    .cert-name{font-size:1.18rem;}
   }
 </style>
 </head>
@@ -568,6 +686,7 @@
       <a href="#education">education</a>
       <a href="#experience">experience</a>
       <a href="#courses">courses</a>
+      <a href="#certificates">certificates</a>
       <a href="#projects">projects</a>
       <a href="#skills">skills</a>
       <a href="#contact">contact</a>
@@ -663,6 +782,61 @@
           <li>Applied Statistics for Data Analytics — completed 30 Mar 2025.</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="block" id="certificates">
+    <div class="wrap">
+      <p class="label" data-reveal>certificates</p>
+      <p class="lede" data-reveal style="--i:1;margin-bottom:26px">The original documents, kept as they were issued. Each card opens the certificate itself.</p>
+
+      <!--
+        To add a certificate, copy one <li> below and change five things: the
+        href (the PDF), the img src (its preview), the issuer, the programme
+        name, and the date / covers lines. Cards flow into the grid on their
+        own, so nothing else needs to change.
+        The preview is a JPEG cropped to the certificate itself, about 1000px
+        wide, saved in assets/certificates/ next to its PDF. A portrait
+        certificate needs style="--cert-ratio:0.71" on its .cert-frame.
+      -->
+      <ul class="cert-grid">
+
+        <li data-reveal style="--i:1">
+          <a class="cert" href="assets/certificates/depi-software-development-2024.pdf" target="_blank" rel="noopener">
+            <span class="cert-frame">
+              <img src="assets/certificates/depi-software-development-2024.jpg" width="1000" height="692" loading="lazy" decoding="async"
+                   alt="Certificate of completion from the Ministry of Communications and Information Technology of Egypt, awarded to Mariam Mohamed Safaey Abdelhamead for the Digital Egypt Pioneers Program, Software Development - .Net Web Developer job profile, April to October 2024.">
+            </span>
+            <p class="cert-issuer">Ministry of Communications and Information Technology of Egypt</p>
+            <p class="cert-name">Digital Egypt Pioneers Program</p>
+            <p class="cert-covers">Software Development - .Net Web Developer job profile</p>
+            <p class="cert-meta"><span>April to October 2024</span></p>
+            <span class="cert-open">Open certificate
+              <svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9L9 3M9 3H4.2M9 3V7.8"/></svg>
+            </span>
+          </a>
+        </li>
+
+        <li data-reveal style="--i:2">
+          <a class="cert" href="assets/certificates/iti-red-hat-system-administration-1-2024.pdf" target="_blank" rel="noopener">
+            <span class="cert-frame">
+              <img src="assets/certificates/iti-red-hat-system-administration-1-2024.jpg" width="1000" height="708" loading="lazy" decoding="async"
+                   alt="Certificate of completion from the Information Technology Institute Mahara-Tech platform for Mariam Mohamed Safaey, Red Hat System Administration I, course time 9 hours 11 minutes, completed 12/11/24, verification code aQSSsZde5M.">
+            </span>
+            <p class="cert-issuer">Information Technology Institute — Mahara-Tech</p>
+            <p class="cert-name">Red Hat System Administration I</p>
+            <p class="cert-covers">Course time 9 hours 11 minutes.</p>
+            <p class="cert-meta">
+              <span>12 November 2024</span>
+              <span>verification code <b class="code">aQSSsZde5M</b></span>
+            </p>
+            <span class="cert-open">Open certificate
+              <svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9L9 3M9 3H4.2M9 3V7.8"/></svg>
+            </span>
+          </a>
+        </li>
+
+      </ul>
     </div>
   </section>
 
@@ -884,3 +1058,4 @@
 
 </body>
 </html>
+
