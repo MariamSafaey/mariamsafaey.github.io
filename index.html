@@ -518,11 +518,39 @@
     transform-origin:0 50%;
     transition:transform .65s cubic-bezier(.2,.7,.2,1);
   }
-  .cert:hover,.cert:focus-visible{
+  .cert:hover,.cert:focus-within{
     border-color:var(--line-strong);
     transform:translateY(-2px);
   }
-  .cert:hover::before,.cert:focus-visible::before{transform:scaleX(1);}
+  .cert:hover::before,.cert:focus-within::before{transform:scaleX(1);}
+
+  /* the card's own link: covers the card and sits above its text */
+  .cert-cover{
+    position:absolute;
+    inset:0;
+    z-index:2;
+    border-radius:4px;
+  }
+  .cert-cover:focus-visible{outline-offset:2px;}
+
+  /* a second, real link inside the card has to sit above that cover */
+  .cert-verify{
+    position:relative;
+    z-index:3;
+    margin:0;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    line-height:1.65;
+    letter-spacing:.02em;
+    color:var(--muted);
+  }
+  .cert-verify a{
+    color:var(--muted);
+    text-decoration:none;
+    border-bottom:1px solid var(--line-strong);
+    transition:color .3s ease, border-color .3s ease;
+  }
+  .cert-verify a:hover{color:var(--gold);border-color:var(--gold);}
 
   .cert-frame{
     position:relative;
@@ -539,7 +567,7 @@
     transition:transform 1.1s cubic-bezier(.2,.7,.2,1);
   }
   .cert:hover .cert-frame img,
-  .cert:focus-visible .cert-frame img{transform:scale(1.03);}
+  .cert:focus-within .cert-frame img{transform:scale(1.03);}
 
   .cert-issuer{
     margin:2px 0 0;
@@ -554,8 +582,17 @@
     margin:0;
     font-family:'Instrument Serif', Georgia, serif;
     font-weight:400;
-    font-size:1.26rem;
-    line-height:1.2;
+    font-size:1.42rem;
+    line-height:1.18;
+    letter-spacing:-.005em;
+  }
+  .cert-date{
+    margin:0;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--muted);
   }
   .cert-covers{
     margin:0;
@@ -563,20 +600,16 @@
     font-size:.94rem;
     line-height:1.5;
   }
-  .cert-meta{
+  .cert-code{
     margin:0;
-    display:flex;
-    flex-wrap:wrap;
-    gap:3px 16px;
     font-family:'IBM Plex Mono',monospace;
     font-size:11px;
     letter-spacing:.09em;
-    text-transform:uppercase;
     color:var(--muted);
   }
-  .cert-meta .code{
+  .cert-code b{
     color:var(--gold);
-    text-transform:none;
+    font-weight:400;
     letter-spacing:.07em;
   }
   .cert-open{
@@ -595,9 +628,9 @@
     width:11px;height:11px;
     transition:transform .4s cubic-bezier(.2,.7,.2,1);
   }
-  .cert:hover .cert-open,.cert:focus-visible .cert-open{color:var(--gold);}
+  .cert:hover .cert-open,.cert:focus-within .cert-open{color:var(--gold);}
   .cert:hover .cert-open svg,
-  .cert:focus-visible .cert-open svg{transform:translate(2px,-2px);}
+  .cert:focus-within .cert-open svg{transform:translate(2px,-2px);}
 
   /* footer */
 
@@ -791,51 +824,89 @@
       <p class="lede" data-reveal style="--i:1;margin-bottom:26px">The original documents, kept as they were issued. Each card opens the certificate itself.</p>
 
       <!--
-        To add a certificate, copy one <li> below and change five things: the
-        href (the PDF), the img src (its preview), the issuer, the programme
-        name, and the date / covers lines. Cards flow into the grid on their
-        own, so nothing else needs to change.
+        To add a certificate, copy one <li> below and change seven things: the
+        href on .cert-cover (the PDF) and its aria-label, the img src and its
+        width/height (the preview), the issuer, the programme name, the date,
+        the covers line, and the verification line if the certificate has a
+        public one. Cards flow into the grid on their own, so nothing else
+        needs to change.
         The preview is a JPEG cropped to the certificate itself, about 1000px
-        wide, saved in assets/certificates/ next to its PDF. A portrait
-        certificate needs style="--cert-ratio:0.71" on its .cert-frame.
+        wide, saved in assets/certificates/ next to its PDF. A frame that is
+        not the default landscape 1.42 needs its own --cert-ratio, as the
+        Coursera cards show.
       -->
       <ul class="cert-grid">
 
         <li data-reveal style="--i:1">
-          <a class="cert" href="assets/certificates/depi-software-development-2024.pdf" target="_blank" rel="noopener">
+          <article class="cert">
             <span class="cert-frame">
               <img src="assets/certificates/depi-software-development-2024.jpg" width="1000" height="692" loading="lazy" decoding="async"
                    alt="Certificate of completion from the Ministry of Communications and Information Technology of Egypt, awarded to Mariam Mohamed Safaey Abdelhamead for the Digital Egypt Pioneers Program, Software Development - .Net Web Developer job profile, April to October 2024.">
             </span>
             <p class="cert-issuer">Ministry of Communications and Information Technology of Egypt</p>
             <p class="cert-name">Digital Egypt Pioneers Program</p>
+            <p class="cert-date">April to October 2024</p>
             <p class="cert-covers">Software Development - .Net Web Developer job profile</p>
-            <p class="cert-meta"><span>April to October 2024</span></p>
             <span class="cert-open">Open certificate
               <svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9L9 3M9 3H4.2M9 3V7.8"/></svg>
             </span>
-          </a>
+            <a class="cert-cover" href="assets/certificates/depi-software-development-2024.pdf" target="_blank" rel="noopener" aria-label="Open the Digital Egypt Pioneers Program certificate (PDF)"></a>
+          </article>
         </li>
 
         <li data-reveal style="--i:2">
-          <a class="cert" href="assets/certificates/iti-red-hat-system-administration-1-2024.pdf" target="_blank" rel="noopener">
+          <article class="cert">
             <span class="cert-frame">
               <img src="assets/certificates/iti-red-hat-system-administration-1-2024.jpg" width="1000" height="708" loading="lazy" decoding="async"
                    alt="Certificate of completion from the Information Technology Institute Mahara-Tech platform for Mariam Mohamed Safaey, Red Hat System Administration I, course time 9 hours 11 minutes, completed 12/11/24, verification code aQSSsZde5M.">
             </span>
             <p class="cert-issuer">Information Technology Institute — Mahara-Tech</p>
             <p class="cert-name">Red Hat System Administration I</p>
+            <p class="cert-date">12 November 2024</p>
             <p class="cert-covers">Course time 9 hours 11 minutes.</p>
-            <p class="cert-meta">
-              <span>12 November 2024</span>
-              <span>verification code <b class="code">aQSSsZde5M</b></span>
-            </p>
+            <p class="cert-code">verification code <b>aQSSsZde5M</b></p>
             <span class="cert-open">Open certificate
               <svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9L9 3M9 3H4.2M9 3V7.8"/></svg>
             </span>
-          </a>
+            <a class="cert-cover" href="assets/certificates/iti-red-hat-system-administration-1-2024.pdf" target="_blank" rel="noopener" aria-label="Open the Red Hat System Administration I certificate (PDF)"></a>
+          </article>
         </li>
 
+        <li data-reveal style="--i:3">
+          <article class="cert">
+            <span class="cert-frame" style="--cert-ratio:1.293">
+              <img src="assets/certificates/coursera-applied-statistics-2025.jpg" width="1000" height="774" loading="lazy" decoding="async"
+                   alt="Coursera course certificate for Mariam Mohamed Safaey, Applied Statistics for Data Analytics, an online non-credit course authorized by DeepLearning.AI and offered through Coursera, completed March 30, 2025.">
+            </span>
+            <p class="cert-issuer">Coursera — authorized by DeepLearning.AI</p>
+            <p class="cert-name">Applied Statistics for Data Analytics</p>
+            <p class="cert-date">March 30, 2025</p>
+            <p class="cert-covers">An online non-credit course authorized by DeepLearning.AI and offered through Coursera.</p>
+            <p class="cert-verify"><a href="https://coursera.org/verify/3GX5Y7WERCWC" target="_blank" rel="noopener">Verify at coursera.org/verify/3GX5Y7WERCWC</a></p>
+            <span class="cert-open">Open certificate
+              <svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9L9 3M9 3H4.2M9 3V7.8"/></svg>
+            </span>
+            <a class="cert-cover" href="assets/certificates/coursera-applied-statistics-2025.pdf" target="_blank" rel="noopener" aria-label="Open the Applied Statistics for Data Analytics certificate (PDF)"></a>
+          </article>
+        </li>
+
+        <li data-reveal style="--i:4">
+          <article class="cert">
+            <span class="cert-frame" style="--cert-ratio:1.293">
+              <img src="assets/certificates/coursera-data-analytics-foundations-2025.jpg" width="1000" height="774" loading="lazy" decoding="async"
+                   alt="Coursera course certificate for Mariam Mohamed Safaey, Data Analytics Foundations, an online non-credit course authorized by DeepLearning.AI and offered through Coursera, completed March 26, 2025.">
+            </span>
+            <p class="cert-issuer">Coursera — authorized by DeepLearning.AI</p>
+            <p class="cert-name">Data Analytics Foundations</p>
+            <p class="cert-date">March 26, 2025</p>
+            <p class="cert-covers">An online non-credit course authorized by DeepLearning.AI and offered through Coursera.</p>
+            <p class="cert-verify"><a href="https://coursera.org/verify/UYGCRX7P44KN" target="_blank" rel="noopener">Verify at coursera.org/verify/UYGCRX7P44KN</a></p>
+            <span class="cert-open">Open certificate
+              <svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9L9 3M9 3H4.2M9 3V7.8"/></svg>
+            </span>
+            <a class="cert-cover" href="assets/certificates/coursera-data-analytics-foundations-2025.pdf" target="_blank" rel="noopener" aria-label="Open the Data Analytics Foundations certificate (PDF)"></a>
+          </article>
+        </li>
       </ul>
     </div>
   </section>
@@ -1058,4 +1129,5 @@
 
 </body>
 </html>
+
 
